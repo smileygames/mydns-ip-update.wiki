@@ -6,7 +6,7 @@ ChatGPTより
 - このスクリプトは、MyDNSへの自動通知を目的としています。
 - 使用する環境はAlmaLinuxで、言語はBashです。
 - スクリプトは複数のファイルで構成されており、それぞれの役割や目的があります。
-- `config`ディレクトリ内の設定ファイルに基づいて動作します。
+- `[config](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#confdefaultconf)`ディレクトリ内の設定ファイルに基づいて動作します。
 - IPアドレスの更新やチェックを定期的に行います。
 
 ### プログラム構造:
