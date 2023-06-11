@@ -6,7 +6,7 @@ ChatGPTより
 - このスクリプトは、MyDNSへの自動通知を目的としています。
 - 使用する環境はAlmaLinuxで、言語はBashです。
 - スクリプトは複数のファイルで構成されており、それぞれの役割や目的があります。
-- `[config](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#confdefaultconf)`ディレクトリ内の設定ファイルに基づいて動作します。
+- [config](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#confdefaultconf)ディレクトリ内の設定ファイルに基づいて動作します。
 - IPアドレスの更新やチェックを定期的に行います。
 
 ### プログラム構造:
@@ -39,7 +39,7 @@ ChatGPTより
 
 <br>
 
-## config file
+## [config file](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#confdefaultconf)
 
 DDNSのユーザー設定情報や動作オプションが定義されています。以下は、コンフィグファイルの内容に関する説明です：
 
@@ -57,7 +57,7 @@ MyDNSへのアドレス通知処理が定期的に行われ、アドレスの変
 
 ## ip-update
 
-1. ファイルの構成と読み込み: メインスクリプト (`ip_update.sh`) と関連するスクリプトが分かれており、それぞれのスクリプトで `source` コマンドを使用して共通の設定ファイルを読み込んでいます。これにより、設定の一元化と共有が可能になります。
+1. ファイルの構成と読み込み: メインスクリプト ([ip_update.sh](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#ip_updatesh)) と関連するスクリプトが分かれており、それぞれのスクリプトで `source` コマンドを使用して共通の設定ファイルを読み込んでいます。これにより、設定の一元化と共有が可能になります。
 
 2. プロセスの起動と監視: `timer_select` 関数内でバックグラウンドプロセスを起動しています。`./ddns_timer.sh` スクリプトを非同期に実行することで、アドレスの更新やチェックのタイミングを制御しているようです。また、`wait` コマンドと終了コードの判定を使用して、プロセスの異常終了を検知しています。
 
