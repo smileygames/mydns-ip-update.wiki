@@ -59,8 +59,8 @@ MyDNSへのアドレス通知処理が定期的に行われ、アドレスの変
 
 1. ファイルの構成と読み込み: メインスクリプト ([ip_update.sh](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#ip_updatesh)) と関連するスクリプトが分かれており、それぞれのスクリプトで `source` コマンドを使用して共通の設定ファイルを読み込んでいます。これにより、設定の一元化と共有が可能になります。
 
-2. プロセスの起動と監視: `timer_select` 関数内でバックグラウンドプロセスを起動しています。`./ddns_timer.sh` スクリプトを非同期に実行することで、アドレスの更新やチェックのタイミングを制御しているようです。また、`wait` コマンドと終了コードの判定を使用して、プロセスの異常終了を検知しています。
+2. プロセスの起動と監視: [timer_select](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#ip_updatesh) 関数内でバックグラウンドプロセスを起動しています。[./ddns_timer.sh](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#ddns_timersh) スクリプトを非同期に実行することで、アドレスの更新やチェックのタイミングを制御しているようです。また、`wait` コマンドと終了コードの判定を使用して、プロセスの異常終了を検知しています。
 
-3. スクリプト間の関連性: `ip_update.sh` スクリプトが `ddns_timer.sh` と `multi_domain.sh` スクリプトを呼び出している構造になっています。これにより、異なるタスクや機能を持つスクリプトをモジュール化し、再利用性と保守性を高めることができます。
+3. スクリプト間の関連性: [ip_update.sh](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#ip_updatesh) スクリプトが [./ddns_timer.sh](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#ddns_timersh) と `[multi_domain.sh](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#ddns_timermulti_domainsh)` スクリプトを呼び出している構造になっています。これにより、異なるタスクや機能を持つスクリプトをモジュール化し、再利用性と保守性を高めることができます。
 
-4. エラーメッセージ処理: `err_message.sh` スクリプトを使ってエラーメッセージのログ出力を行っています。エラーの種類ごとに関数を切り替えて処理しており、ログの一貫性とエラーハンドリングの柔軟性を提供しています。
+4. エラーメッセージ処理: [err_message.sh](https://github.com/smileygames/mydns-ip-update/wiki/%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89#err_messagesh) スクリプトを使ってエラーメッセージのログ出力を行っています。エラーの種類ごとに関数を切り替えて処理しており、ログの一貫性とエラーハンドリングの柔軟性を提供しています。
